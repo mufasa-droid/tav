@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" fill="none">
+  <!-- Background -->
+  <rect width="800" height="450" fill="#35251F"/>
+  
+  <!-- Subtle Editorial Grid & Accent Lines -->
+  <rect x="24" y="24" width="752" height="402" stroke="#E8D9C9" stroke-width="1" stroke-opacity="0.25"/>
+  <circle cx="680" cy="120" r="140" stroke="#DCC6AE" stroke-width="1.5" stroke-dasharray="3 4" stroke-opacity="0.2"/>
+  <circle cx="680" cy="120" r="80" stroke="#B96549" stroke-width="2" stroke-opacity="0.3"/>
+  <circle cx="680" cy="120" r="4" fill="#B96549"/>
+
+  <!-- Stylized Tonal Marks (Yorùbá Tones) -->
+  <path d="M560 300C580 270 610 260 640 265C670 270 700 310 720 310" stroke="#B96549" stroke-width="3" stroke-linecap="round" stroke-opacity="0.5"/>
+  <path d="M540 330C570 330 620 350 670 350C710 350 740 330 750 330" stroke="#DCC6AE" stroke-width="3" stroke-linecap="round" stroke-opacity="0.3"/>
+
+  <!-- Orthographic Letters Backdrop -->
+  <text x="60" y="160" font-family="'Lora', Georgia, serif" font-size="72" font-weight="700" fill="#E8D9C9" fill-opacity="0.08" letter-spacing="0.2em">Á À Ẹ Ọ Ṣ</text>
+
+  <!-- Typography Content -->
+  <g transform="translate(64, 210)">
+    <!-- Level Badge -->
+    <rect x="0" y="0" width="168" height="28" rx="14" fill="#DCC6AE" fill-opacity="0.2" stroke="#DCC6AE" stroke-width="1" stroke-opacity="0.4"/>
+    <text x="16" y="18" font-family="'DM Sans', system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="0.15em" fill="#DCC6AE">ÌBẸ̀RẸ̀ • BEGINNER</text>
+
+    <!-- Course Title -->
+    <text x="0" y="70" font-family="'Lora', Georgia, serif" font-size="32" font-weight="700" fill="#F6F0E7" letter-spacing="-0.01em">
+      Yorùbá for Beginners
+    </text>
+    <text x="0" y="110" font-family="'Lora', Georgia, serif" font-size="24" font-weight="400" font-style="italic" fill="#DCC6AE">
+      Greetings &amp; Foundations
+    </text>
+
+    <!-- Metadata Line -->
+    <text x="0" y="165" font-family="'DM Sans', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="0.1em" fill="#E8D9C9" fill-opacity="0.7">
+      TAV LANGUAGE HUB • RECORDED MODULES • LIFETIME ACCESS
+    </text>
+  </g>
+</svg>

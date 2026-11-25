@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none">
+  <!-- Next.js App Router Favicon Icon -->
+  <rect width="32" height="32" rx="8" fill="#F6F0E7"/>
+  <circle cx="16" cy="16" r="14" stroke="#E8D9C9" stroke-width="1"/>
+  <path d="M9 21C9 21 11 23.5 16 23.5C21 23.5 23 21 23 21" stroke="#DCC6AE" stroke-width="2" stroke-linecap="round"/>
+  <path d="M8 16C8 16 11.5 18.5 16 18.5C20.5 18.5 24 16 24 16" stroke="#35251F" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M11 11C13 8.5 16 8 18 8.8C20.5 9.8 22.5 12 22.5 12" stroke="#B96549" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="16" cy="13.5" r="1.5" fill="#B96549"/>
+</svg>
