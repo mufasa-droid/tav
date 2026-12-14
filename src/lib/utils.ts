@@ -29,3 +29,16 @@ export function formatDuration(seconds: number): string {
   if (mins === 0) return `${secs}s`;
   return `${mins}m ${secs > 0 ? `${secs}s` : ''}`.trim();
 }
+
+export function getFirstName(
+  fullName?: string | null,
+  email?: string | null,
+  fallback: string = 'Learner'
+): string {
+  const trimmed = fullName?.trim();
+  if (trimmed) {
+    return trimmed.split(/\s+/)[0];
+  }
+  const emailPrefix = email?.split('@')[0]?.trim();
+  return emailPrefix || fallback;
+}

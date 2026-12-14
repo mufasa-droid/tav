@@ -20,7 +20,7 @@ import {
   GraduationCap,
   Receipt,
 } from 'lucide-react';
-import { formatCurrency } from '@/lib/utils';
+import { formatCurrency, getFirstName } from '@/lib/utils';
 
 export const dynamic = 'force-dynamic';
 
@@ -31,10 +31,12 @@ export default async function StudentDashboardPage() {
   } = await supabase.auth.getUser();
 
   const userId = user?.id || 'guest-learner';
-  const fullName =
-    (user?.user_metadata?.full_name as string) ||
-    user?.email?.split('@')[0] ||
-    'Learner';
+  const firstName = getFirstName(
+    (user?.user_metadata?.given_name as string) ||
+      (user?.user_metadata?.full_name as string) ||
+      (user?.user_metadata?.name as string),
+    user?.email
+  );
 
   const { enrolledCourses, catalogCourses } = await getStudentDashboardData(userId);
   const paymentHistory = user ? await getUserPaymentHistory(user.id) : [];
@@ -69,7 +71,7 @@ export default async function StudentDashboardPage() {
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-[#35251F] leading-[1.18]">
-              Ẹ n lẹ́ o, {fullName}!
+              Ẹ n lẹ́ o, {firstName}!
             </h1>
 
             <p className="text-base sm:text-lg text-[#82745F] font-sans max-w-2xl leading-relaxed">

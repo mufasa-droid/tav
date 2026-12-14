@@ -7,7 +7,7 @@ import { Menu, X, User as UserIcon, LogOut, LayoutDashboard } from 'lucide-react
 import { Logo } from '@/components/ui/logo';
 import { Button } from '@/components/ui/button';
 import { Container } from '@/components/ui/container';
-import { cn } from '@/lib/utils';
+import { cn, getFirstName } from '@/lib/utils';
 import { createClient } from '@/lib/supabase/client';
 import { signOut } from '@/features/auth/actions';
 
@@ -32,7 +32,13 @@ export function Header() {
           setUser({
             id: data.user.id,
             email: data.user.email,
-            fullName: (data.user.user_metadata?.full_name as string) || data.user.email?.split('@')[0],
+            fullName: getFirstName(
+              (data.user.user_metadata?.given_name as string) ||
+                (data.user.user_metadata?.full_name as string) ||
+                (data.user.user_metadata?.name as string),
+              data.user.email,
+              'Dashboard'
+            ),
           });
         } else {
           setUser(null);
@@ -46,9 +52,13 @@ export function Header() {
           setUser({
             id: session.user.id,
             email: session.user.email,
-            fullName:
-              (session.user.user_metadata?.full_name as string) ||
-              session.user.email?.split('@')[0],
+            fullName: getFirstName(
+              (session.user.user_metadata?.given_name as string) ||
+                (session.user.user_metadata?.full_name as string) ||
+                (session.user.user_metadata?.name as string),
+              session.user.email,
+              'Dashboard'
+            ),
           });
         } else {
           setUser(null);
