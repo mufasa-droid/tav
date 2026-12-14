@@ -2,6 +2,7 @@
 
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
+import { getSupabasePublicConfig } from '@/lib/supabase/config';
 import {
   signInSchema,
   signUpSchema,
@@ -10,15 +11,11 @@ import {
 } from '@/lib/validation';
 
 function isSupabaseConfigured(): boolean {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !anonKey) return false;
-  if (url.includes('placeholder') || anonKey.includes('placeholder')) return false;
-  return true;
+  return getSupabasePublicConfig().isConfigured;
 }
 
 const UNCONFIGURED_NOTICE =
-  'Supabase credentials are not yet configured in .env.local. Please add your live Supabase project URL and Anon Key to test live authentication.';
+  'Supabase credentials are not yet configured in .env.local. Please add your live Supabase project URL and Publishable Key to test live authentication.';
 
 /**
  * Signs in a user using email and password.

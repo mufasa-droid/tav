@@ -1,4 +1,4 @@
-import { createAdminClient } from '@/lib/supabase/admin';
+import { createAdminClient, getSupabaseAdminConfig } from '@/lib/supabase/admin';
 
 export const LESSON_RESOURCES_BUCKET = 'lesson-resources';
 export const SIGNED_URL_EXPIRY_SECONDS = 300; // 5 minutes short-lived access
@@ -10,11 +10,7 @@ export interface SignedResourceResult {
 }
 
 function isStorageConfigured(): boolean {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !serviceKey) return false;
-  if (url.includes('placeholder') || serviceKey.includes('your-service-role')) return false;
-  return true;
+  return getSupabaseAdminConfig().isConfigured;
 }
 
 /**

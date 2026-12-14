@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { createClient } from '@/lib/supabase/server';
-import { createAdminClient } from '@/lib/supabase/admin';
+import { createAdminClient, getSupabaseAdminConfig } from '@/lib/supabase/admin';
 import { grantEnrolment } from '@/features/enrolments/service';
 import {
   courseInputSchema,
@@ -12,15 +12,11 @@ import {
 } from '@/lib/validation';
 
 function isSupabaseConfigured(): boolean {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !serviceKey) return false;
-  if (url.includes('placeholder') || serviceKey.includes('your-service-role')) return false;
-  return true;
+  return getSupabaseAdminConfig().isConfigured;
 }
 
 const UNCONFIGURED_MSG =
-  'Live Supabase service-role credentials are not yet configured in .env.local. Configure your keys to persist admin changes.';
+  'Live Supabase secret key credentials are not yet configured in .env.local. Configure your keys to persist admin changes.';
 
 export async function checkIsAdmin(): Promise<boolean> {
   try {

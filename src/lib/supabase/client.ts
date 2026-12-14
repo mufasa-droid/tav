@@ -1,9 +1,8 @@
 import { createBrowserClient } from '@supabase/ssr';
 import type { Database } from '@/types/database';
+import { getSupabasePublicConfig } from './config';
 
 export function createClient() {
-  return createBrowserClient<Database>(
-    process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://placeholder.supabase.co',
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'placeholder-anon-key'
-  );
+  const { url, publishableKey } = getSupabasePublicConfig();
+  return createBrowserClient<Database>(url, publishableKey);
 }

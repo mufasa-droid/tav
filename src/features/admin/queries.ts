@@ -1,4 +1,4 @@
-import { createAdminClient } from '@/lib/supabase/admin';
+import { createAdminClient, getSupabaseAdminConfig } from '@/lib/supabase/admin';
 import { getPublishedCourses } from '@/features/courses/queries';
 import type { CourseWithDetails } from '@/types';
 
@@ -47,11 +47,7 @@ export interface AdminDashboardData {
 }
 
 function isSupabaseConfigured(): boolean {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !serviceKey) return false;
-  if (url.includes('placeholder') || serviceKey.includes('your-service-role')) return false;
-  return true;
+  return getSupabaseAdminConfig().isConfigured;
 }
 
 /**
