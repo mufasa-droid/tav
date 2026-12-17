@@ -51,7 +51,12 @@ export default async function AdminDashboardPage() {
             </p>
           </div>
 
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <Link href="/admin/content">
+              <Button variant="outline" size="sm" className="border-[#E8D9C9] bg-white text-xs">
+                Cultural &amp; Library CMS
+              </Button>
+            </Link>
             <CreateCourseModal />
           </div>
         </div>

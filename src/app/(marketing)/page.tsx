@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Container } from '@/components/ui/container';
 import { SectionHeading } from '@/components/ui/section-heading';
 import { getPublishedCourses } from '@/features/courses/queries';
+import { getDailySessions } from '@/features/cultural/queries';
 import { CourseCard } from '@/components/courses/course-card';
 
 export const metadata: Metadata = {
@@ -21,7 +22,11 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  const courses = await getPublishedCourses();
+  const [courses, dailySessions] = await Promise.all([
+    getPublishedCourses(),
+    getDailySessions(),
+  ]);
+  const todaysSession = dailySessions[0];
 
   return (
     <div className="bg-[#F6F0E7] text-[#35251F]">
@@ -185,7 +190,105 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      {/* 5. Cultural Connection Section */}
+      {/* 5. Cultural Discovery & Knowledge Hub */}
+      <section className="py-20 lg:py-28 border-b border-[#E8D9C9]">
+        <Container width="default" className="space-y-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <SectionHeading
+              eyebrow="Beyond Video Courses"
+              title="Daily Practice & Cultural Discovery"
+              description="TAV Language Hub brings together daily micro-sessions, bilingual stories, proverbs, heritage guides, and a searchable Knowledge Library."
+            />
+            <Link href="/library" className="shrink-0">
+              <Button variant="outline" size="sm" className="gap-1.5">
+                Search Knowledge Library <ArrowRight className="h-3.5 w-3.5" />
+              </Button>
+            </Link>
+          </div>
+
+          {/* Today's Expression Spotlight */}
+          {todaysSession && (
+            <div className="rounded-2xl border border-[#E8D9C9] bg-[#35251F] text-[#F6F0E7] p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div className="space-y-2 max-w-2xl">
+                <span className="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#DCC6AE]">
+                  Today&apos;s Yorùbá Expression • {todaysSession.title}
+                </span>
+                <h3 className="text-2xl sm:text-3xl font-serif font-bold">
+                  {todaysSession.word_or_phrase} —{' '}
+                  <span className="text-[#DCC6AE] font-normal">
+                    {todaysSession.english_meaning}
+                  </span>
+                </h3>
+                <p className="text-sm text-[#DCC6AE]/85">
+                  &ldquo;{todaysSession.usage_example_yoruba}&rdquo; ({todaysSession.usage_example_english})
+                </p>
+              </div>
+              <Link href="/daily" className="shrink-0">
+                <Button variant="primary" size="lg" className="gap-2">
+                  Try Today&apos;s Exercise <ArrowRight className="h-4 w-4" />
+                </Button>
+              </Link>
+            </div>
+          )}
+
+          {/* 4 Cultural Pillars */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <Link
+              href="/stories"
+              className="rounded-2xl border border-[#E8D9C9] bg-white p-6 space-y-3 hover:border-[#B96549] transition-colors"
+            >
+              <span className="text-[10px] uppercase tracking-[0.2em] font-semibold text-[#B96549]">
+                Ìtàn
+              </span>
+              <h3 className="font-serif font-bold text-xl text-[#35251F]">Bilingual Stories</h3>
+              <p className="text-xs text-[#82745F] leading-relaxed">
+                Read Yorùbá narratives side-by-side with English translations and cultural context.
+              </p>
+            </Link>
+
+            <Link
+              href="/proverbs"
+              className="rounded-2xl border border-[#E8D9C9] bg-white p-6 space-y-3 hover:border-[#B96549] transition-colors"
+            >
+              <span className="text-[10px] uppercase tracking-[0.2em] font-semibold text-[#B96549]">
+                Òwe
+              </span>
+              <h3 className="font-serif font-bold text-xl text-[#35251F]">Proverbs &amp; Idioms</h3>
+              <p className="text-xs text-[#82745F] leading-relaxed">
+                Explore literal and figurative wisdom behind classic Yorùbá proverbs.
+              </p>
+            </Link>
+
+            <Link
+              href="/explore"
+              className="rounded-2xl border border-[#E8D9C9] bg-white p-6 space-y-3 hover:border-[#B96549] transition-colors"
+            >
+              <span className="text-[10px] uppercase tracking-[0.2em] font-semibold text-[#B96549]">
+                Àṣà
+              </span>
+              <h3 className="font-serif font-bold text-xl text-[#35251F]">Explore Yorùbá</h3>
+              <p className="text-xs text-[#82745F] leading-relaxed">
+                Learn about Yorùbá names, talking drums, textiles, traditions, and heritage.
+              </p>
+            </Link>
+
+            <Link
+              href="/library"
+              className="rounded-2xl border border-[#E8D9C9] bg-white p-6 space-y-3 hover:border-[#B96549] transition-colors"
+            >
+              <span className="text-[10px] uppercase tracking-[0.2em] font-semibold text-[#B96549]">
+                Ìwé Ìmọ̀
+              </span>
+              <h3 className="font-serif font-bold text-xl text-[#35251F]">Knowledge Library</h3>
+              <p className="text-xs text-[#82745F] leading-relaxed">
+                Search verified vocabulary, tonal breakdowns, and cultural references anytime.
+              </p>
+            </Link>
+          </div>
+        </Container>
+      </section>
+
+      {/* 6. Cultural Connection Section */}
       <section className="py-20 lg:py-28 border-b border-[#E8D9C9]">
         <Container width="narrow">
           <div className="space-y-6">

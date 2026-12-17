@@ -117,17 +117,47 @@ export function Header() {
 
           {/* Desktop Navigation */}
           <nav
-            className="hidden md:flex items-center gap-8 text-sm font-medium text-[#35251F]"
+            className="hidden md:flex items-center gap-6 lg:gap-7 text-sm font-medium text-[#35251F]"
             aria-label="Main Navigation"
           >
             <Link
               href="/courses"
               className={cn(
                 'transition-colors duration-150 hover:text-[#B96549]',
-                pathname === '/courses' && 'text-[#B96549] font-semibold'
+                pathname.startsWith('/courses') && 'text-[#B96549] font-semibold'
               )}
             >
               Courses
+            </Link>
+            <Link
+              href="/daily"
+              className={cn(
+                'transition-colors duration-150 hover:text-[#B96549]',
+                pathname.startsWith('/daily') && 'text-[#B96549] font-semibold'
+              )}
+            >
+              Daily
+            </Link>
+            <Link
+              href="/explore"
+              className={cn(
+                'transition-colors duration-150 hover:text-[#B96549]',
+                (pathname.startsWith('/explore') ||
+                  pathname.startsWith('/stories') ||
+                  pathname.startsWith('/proverbs')) &&
+                  'text-[#B96549] font-semibold'
+              )}
+            >
+              Explore
+            </Link>
+            <Link
+              href="/library"
+              className={cn(
+                'transition-colors duration-150 hover:text-[#B96549]',
+                pathname.startsWith('/library') && 'text-[#B96549] font-semibold'
+              )}
+            >
+              Library
             </Link>
             <Link
               href="/about"
@@ -230,10 +260,60 @@ export function Header() {
               onClick={() => setMobileMenuOpen(false)}
               className={cn(
                 'py-2 border-b border-[#E8D9C9]/50 transition-colors hover:text-[#B96549]',
-                pathname === '/courses' && 'text-[#B96549] font-semibold'
+                pathname.startsWith('/courses') && 'text-[#B96549] font-semibold'
               )}
             >
               Courses
+            </Link>
+            <Link
+              href="/daily"
+              onClick={() => setMobileMenuOpen(false)}
+              className={cn(
+                'py-2 border-b border-[#E8D9C9]/50 transition-colors hover:text-[#B96549]',
+                pathname.startsWith('/daily') && 'text-[#B96549] font-semibold'
+              )}
+            >
+              Daily Practice
+            </Link>
+            <Link
+              href="/explore"
+              onClick={() => setMobileMenuOpen(false)}
+              className={cn(
+                'py-2 border-b border-[#E8D9C9]/50 transition-colors hover:text-[#B96549]',
+                pathname.startsWith('/explore') && 'text-[#B96549] font-semibold'
+              )}
+            >
+              Explore Yorùbá
+            </Link>
+            <Link
+              href="/stories"
+              onClick={() => setMobileMenuOpen(false)}
+              className={cn(
+                'py-2 border-b border-[#E8D9C9]/50 transition-colors hover:text-[#B96549]',
+                pathname.startsWith('/stories') && 'text-[#B96549] font-semibold'
+              )}
+            >
+              Stories
+            </Link>
+            <Link
+              href="/proverbs"
+              onClick={() => setMobileMenuOpen(false)}
+              className={cn(
+                'py-2 border-b border-[#E8D9C9]/50 transition-colors hover:text-[#B96549]',
+                pathname.startsWith('/proverbs') && 'text-[#B96549] font-semibold'
+              )}
+            >
+              Proverbs &amp; Idioms
+            </Link>
+            <Link
+              href="/library"
+              onClick={() => setMobileMenuOpen(false)}
+              className={cn(
+                'py-2 border-b border-[#E8D9C9]/50 transition-colors hover:text-[#B96549]',
+                pathname.startsWith('/library') && 'text-[#B96549] font-semibold'
+              )}
+            >
+              Knowledge Library
             </Link>
             <Link
               href="/about"

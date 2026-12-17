@@ -14,6 +14,9 @@ export type PaymentStatus = 'pending' | 'successful' | 'failed' | 'refunded';
 export type EnrolmentStatus = 'active' | 'revoked';
 export type ProgressStatus = 'not_started' | 'in_progress' | 'completed';
 export type WebhookProcessingStatus = 'pending' | 'processed' | 'failed' | 'ignored';
+export type ProverbEntryType = 'proverb' | 'idiom';
+export type CulturalArticleCategory = 'culture' | 'traditions' | 'names' | 'heritage';
+export type KnowledgeCategory = 'vocabulary' | 'expression' | 'grammar' | 'naming' | 'etiquette';
 
 export interface Database {
   public: {
@@ -343,6 +346,257 @@ export interface Database {
           processed_at?: string | null;
           processing_status?: WebhookProcessingStatus;
           error_message?: string | null;
+        };
+        Relationships: [];
+      };
+      languages: {
+        Row: {
+          id: string;
+          code: string;
+          name: string;
+          native_name: string;
+          description: string | null;
+          is_active: boolean;
+          is_default: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          code: string;
+          name: string;
+          native_name: string;
+          description?: string | null;
+          is_active?: boolean;
+          is_default?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          code?: string;
+          name?: string;
+          native_name?: string;
+          description?: string | null;
+          is_active?: boolean;
+          is_default?: boolean;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      daily_sessions: {
+        Row: {
+          id: string;
+          language_id: string;
+          title: string;
+          word_or_phrase: string;
+          phonetic_guide: string | null;
+          tone_pattern: string | null;
+          english_meaning: string;
+          usage_example_yoruba: string;
+          usage_example_english: string;
+          cultural_note: string | null;
+          exercise_question: string;
+          exercise_options: Json;
+          exercise_correct_index: number;
+          publish_date: string;
+          status: CourseStatus;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          language_id: string;
+          title: string;
+          word_or_phrase: string;
+          phonetic_guide?: string | null;
+          tone_pattern?: string | null;
+          english_meaning: string;
+          usage_example_yoruba: string;
+          usage_example_english: string;
+          cultural_note?: string | null;
+          exercise_question: string;
+          exercise_options?: Json;
+          exercise_correct_index?: number;
+          publish_date?: string;
+          status?: CourseStatus;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          title?: string;
+          word_or_phrase?: string;
+          phonetic_guide?: string | null;
+          tone_pattern?: string | null;
+          english_meaning?: string;
+          usage_example_yoruba?: string;
+          usage_example_english?: string;
+          cultural_note?: string | null;
+          exercise_question?: string;
+          exercise_options?: Json;
+          exercise_correct_index?: number;
+          publish_date?: string;
+          status?: CourseStatus;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      stories: {
+        Row: {
+          id: string;
+          language_id: string;
+          title: string;
+          slug: string;
+          level: CourseLevel;
+          summary: string | null;
+          yoruba_text: string;
+          english_translation: string;
+          cultural_explanation: string | null;
+          status: CourseStatus;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          language_id: string;
+          title: string;
+          slug: string;
+          level?: CourseLevel;
+          summary?: string | null;
+          yoruba_text: string;
+          english_translation: string;
+          cultural_explanation?: string | null;
+          status?: CourseStatus;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          title?: string;
+          slug?: string;
+          level?: CourseLevel;
+          summary?: string | null;
+          yoruba_text?: string;
+          english_translation?: string;
+          cultural_explanation?: string | null;
+          status?: CourseStatus;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      proverbs_idioms: {
+        Row: {
+          id: string;
+          language_id: string;
+          entry_type: ProverbEntryType;
+          yoruba_text: string;
+          literal_translation: string;
+          english_meaning: string;
+          cultural_usage: string | null;
+          status: CourseStatus;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          language_id: string;
+          entry_type?: ProverbEntryType;
+          yoruba_text: string;
+          literal_translation: string;
+          english_meaning: string;
+          cultural_usage?: string | null;
+          status?: CourseStatus;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          entry_type?: ProverbEntryType;
+          yoruba_text?: string;
+          literal_translation?: string;
+          english_meaning?: string;
+          cultural_usage?: string | null;
+          status?: CourseStatus;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      cultural_articles: {
+        Row: {
+          id: string;
+          language_id: string;
+          category: CulturalArticleCategory;
+          title: string;
+          slug: string;
+          summary: string;
+          body: string;
+          status: CourseStatus;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          language_id: string;
+          category?: CulturalArticleCategory;
+          title: string;
+          slug: string;
+          summary: string;
+          body: string;
+          status?: CourseStatus;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          category?: CulturalArticleCategory;
+          title?: string;
+          slug?: string;
+          summary?: string;
+          body?: string;
+          status?: CourseStatus;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      knowledge_entries: {
+        Row: {
+          id: string;
+          language_id: string;
+          term: string;
+          english_translation: string;
+          category: KnowledgeCategory;
+          part_of_speech: string | null;
+          tone_breakdown: string | null;
+          example_yoruba: string | null;
+          example_english: string | null;
+          cultural_note: string | null;
+          status: CourseStatus;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          language_id: string;
+          term: string;
+          english_translation: string;
+          category?: KnowledgeCategory;
+          part_of_speech?: string | null;
+          tone_breakdown?: string | null;
+          example_yoruba?: string | null;
+          example_english?: string | null;
+          cultural_note?: string | null;
+          status?: CourseStatus;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          term?: string;
+          english_translation?: string;
+          category?: KnowledgeCategory;
+          part_of_speech?: string | null;
+          tone_breakdown?: string | null;
+          example_yoruba?: string | null;
+          example_english?: string | null;
+          cultural_note?: string | null;
+          status?: CourseStatus;
+          updated_at?: string;
         };
         Relationships: [];
       };
