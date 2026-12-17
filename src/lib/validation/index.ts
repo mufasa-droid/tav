@@ -129,6 +129,20 @@ export const knowledgeEntryInputSchema = z.object({
   cultural_note: z.string().optional(),
 });
 
+export const translateSchema = z
+  .object({
+    text: z
+      .string()
+      .trim()
+      .min(1, 'Please enter text to translate')
+      .max(1000, 'Please keep translations under 1,000 characters'),
+    sourceLang: z.enum(['en', 'yo']),
+    targetLang: z.enum(['en', 'yo']),
+  })
+  .refine((d) => d.sourceLang !== d.targetLang, {
+    message: 'Source and target languages must differ',
+  });
+
 export type SignInInput = z.infer<typeof signInSchema>;
 export type SignUpInput = z.infer<typeof signUpSchema>;
 export type ForgotPasswordInput = z.infer<typeof forgotPasswordSchema>;

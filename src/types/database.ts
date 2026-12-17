@@ -600,6 +600,36 @@ export interface Database {
         };
         Relationships: [];
       };
+      translation_logs: {
+        Row: {
+          id: string;
+          language_id: string | null;
+          source_lang: 'en' | 'yo';
+          target_lang: 'en' | 'yo';
+          source_text: string;
+          translated_text: string;
+          provider: 'verified_library' | 'gemini' | 'fallback';
+          user_id: string | null;
+          is_promoted: boolean;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          language_id?: string | null;
+          source_lang: 'en' | 'yo';
+          target_lang: 'en' | 'yo';
+          source_text: string;
+          translated_text: string;
+          provider?: 'verified_library' | 'gemini' | 'fallback';
+          user_id?: string | null;
+          is_promoted?: boolean;
+          created_at?: string;
+        };
+        Update: {
+          is_promoted?: boolean;
+        };
+        Relationships: [];
+      };
     };
     Views: {
       [_ in never]: never;

@@ -199,11 +199,18 @@ export default async function HomePage() {
               title="Daily Practice & Cultural Discovery"
               description="TAV Language Hub brings together daily micro-sessions, bilingual stories, proverbs, heritage guides, and a searchable Knowledge Library."
             />
-            <Link href="/library" className="shrink-0">
-              <Button variant="outline" size="sm" className="gap-1.5">
-                Search Knowledge Library <ArrowRight className="h-3.5 w-3.5" />
-              </Button>
-            </Link>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <Link href="/translate">
+                <Button variant="primary" size="sm" className="gap-1.5">
+                  Open Translator <ArrowRight className="h-3.5 w-3.5" />
+                </Button>
+              </Link>
+              <Link href="/library">
+                <Button variant="outline" size="sm" className="gap-1.5">
+                  Search Knowledge Library <ArrowRight className="h-3.5 w-3.5" />
+                </Button>
+              </Link>
+            </div>
           </div>
 
           {/* Today's Expression Spotlight */}

@@ -29,6 +29,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/translate" className="hover:text-[#B96549] transition-colors">
+                  Translator
+                </Link>
+              </li>
+              <li>
                 <Link href="/daily" className="hover:text-[#B96549] transition-colors">
                   Daily Practice
                 </Link>

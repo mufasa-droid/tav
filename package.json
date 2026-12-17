@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "node --test --test-concurrency=1 tests/unit/foundation.test.ts tests/unit/auth.test.ts tests/unit/learning.test.ts tests/unit/payments.test.ts tests/unit/admin.test.ts tests/unit/phase7.test.ts tests/unit/cultural-hub.test.ts",
+    "test": "node --test --test-concurrency=1 tests/unit/foundation.test.ts tests/unit/auth.test.ts tests/unit/learning.test.ts tests/unit/payments.test.ts tests/unit/admin.test.ts tests/unit/phase7.test.ts tests/unit/cultural-hub.test.ts tests/unit/translator.test.ts",
     "lint": "eslint"
   },
   "dependencies": {

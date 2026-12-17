@@ -130,6 +130,15 @@ export function Header() {
               Courses
             </Link>
             <Link
+              href="/translate"
+              className={cn(
+                'transition-colors duration-150 hover:text-[#B96549]',
+                pathname.startsWith('/translate') && 'text-[#B96549] font-semibold'
+              )}
+            >
+              Translate
+            </Link>
+            <Link
               href="/daily"
               className={cn(
                 'transition-colors duration-150 hover:text-[#B96549]',
@@ -264,6 +273,16 @@ export function Header() {
               )}
             >
               Courses
+            </Link>
+            <Link
+              href="/translate"
+              onClick={() => setMobileMenuOpen(false)}
+              className={cn(
+                'py-2 border-b border-[#E8D9C9]/50 transition-colors hover:text-[#B96549]',
+                pathname.startsWith('/translate') && 'text-[#B96549] font-semibold'
+              )}
+            >
+              Translator
             </Link>
             <Link
               href="/daily"
