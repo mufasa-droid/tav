@@ -109,7 +109,8 @@ export function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-[#E8D9C9] bg-[#F6F0E7]/90 backdrop-blur-md transition-colors">
+    <>
+      <header className="sticky top-0 z-40 w-full border-b border-[#E8D9C9] bg-[#F6F0E7]/90 backdrop-blur-md transition-colors">
       <Container>
         <div className="flex h-20 items-center justify-between">
           {/* Brand Logo */}
@@ -241,17 +242,18 @@ export function Header() {
           </div>
         </div>
       </Container>
+    </header>
 
-      {/* Accessible Mobile Navigation Drawer */}
+      {/* Accessible Mobile Navigation Drawer (rendered outside <header> so backdrop-blur doesn't clip fixed positioning) */}
       {mobileMenuOpen && (
         <div
           id="mobile-menu"
-          className="fixed inset-0 top-20 z-50 bg-[#F6F0E7] px-6 py-8 flex flex-col justify-between border-t border-[#E8D9C9] md:hidden animate-in fade-in duration-200"
+          className="fixed inset-x-0 top-20 bottom-0 z-50 overflow-y-auto bg-[#F6F0E7] px-6 py-6 flex flex-col justify-between border-t border-[#E8D9C9] md:hidden animate-in fade-in duration-200"
           role="dialog"
           aria-modal="true"
           aria-label="Mobile Navigation Menu"
         >
-          <nav className="flex flex-col space-y-5 text-lg font-medium text-[#35251F]">
+          <nav className="flex flex-col space-y-3 text-base font-medium text-[#35251F]">
             {user && (
               <Link
                 href="/dashboard"
@@ -382,6 +384,6 @@ export function Header() {
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 }
